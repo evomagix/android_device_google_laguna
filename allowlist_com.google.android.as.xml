@@ -22,4 +22,7 @@
     <allow-association target="com.google.android.as.oss" allowed="com.google.android.aicore" />
     <!-- AI services open-source network component can bind to Now Playing. -->
     <allow-association target="com.google.android.as.oss" allowed="com.google.android.apps.pixel.nowplaying" />
+    <!-- SettingsIntelligence queries SearchIndexablesProvider from Private Compute Services. -->
+    <allow-association target="com.google.android.as.oss" allowed="com.android.settings.intelligence" />
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.settings.intelligence" />
 </config>
