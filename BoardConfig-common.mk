@@ -133,8 +133,14 @@ BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_INIT_BOOT_ROLLBACK_INDEX_LOCATION := 4
 
 # Verified Boot
+# Keep hashtree disabled (--flags 1) without VERIFICATION_DISABLED (--flags 2),
+# because VERIFICATION_DISABLED causes Pixel ABL to skip chained AVB descriptors
+# and pass boot_patch_level=20000000 to KeyMint, breaking RKPD (HTTP 400).
 ifneq ($(WITH_AVB),true)
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 1
+ifdef BOOT_SECURITY_PATCH
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --prop com.android.build.boot.security_patch:$(BOOT_SECURITY_PATCH)
+endif
 endif
 
 TARGET_USERIMAGES_USE_EXT4 := true
